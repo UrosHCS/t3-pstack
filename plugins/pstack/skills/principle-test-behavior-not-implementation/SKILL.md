@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation.
 
-Judge each test against two imagined edits:
+Judge each test by reading it against two imagined edits. Don't make the edits or run the test against them:
 
 - **Break the behavior** (a wrong value, a skipped or doubled effect). If the test still passes, it proves nothing. The usual causes are a loose assertion, an expected value computed by the code under test, and an assertion on data the test built itself.
 - **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.

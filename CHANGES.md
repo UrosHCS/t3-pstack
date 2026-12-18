@@ -1,5 +1,13 @@
 # CHANGES
 
+## 3.1.3-uros.1 - UrosHCS fork: fewer test runs, one heavy command at a time
+
+Based on 3.1.2.
+
+- Children run only the test files that cover their change, and the full suite once at the end. They no longer repeat passing runs or break the code to prove a test, and they stop after 3 runs on a warning or a rare flake.
+- Full suites, browser and database tests, and production builds share one lock per machine. One child at a time uses a simulator.
+- Any fresh child that did not do the work counts as an independent reviewer, on any model.
+
 ## 3.1.2 - Fix Codex cleanup when the marketplace is gone
 
 A marketplace refresh during `disable` could restore the plugin cache and leave `update` and `doctor` stuck. `disable` now removes the verified single-plugin Git marketplace before removing the plugin.
