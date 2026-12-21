@@ -14,7 +14,9 @@ With the setup below, `t3-pstack` loads only inside T3 Code. Plain terminal sess
 
 ## Try a review
 
-After setup, open a branch with changes and paste this into a new T3 Code thread:
+For a read-only code review, ask T3 Code to run [`/t3-pstack:review`](plugins/pstack/skills/review/SKILL.md) on your diff. It chooses independent reviewers for the change. Poteto Mode runs this step during implementation, fixes valid findings and verifies the result, even when you want the work left unstaged. Ask to see the findings before fixes if you want to decide.
+
+To challenge a design or try to reproduce a suspected failure, use [`/interrogate`](plugins/pstack/skills/interrogate/SKILL.md). After setup, open a branch with changes and paste this into a new T3 Code thread:
 
 ```text
 Use poteto-mode to run
@@ -135,7 +137,7 @@ Run [`update`](#set-up-t3-code) after a release or when you add a provider CLI. 
 To check one release instead of `main`, pin its tag:
 
 ```shell
-npx -y github:UrosHCS/t3-pstack#v3.1.3-uros.1 doctor
+npx -y github:UrosHCS/t3-pstack#v3.2.0-uros.1 doctor
 ```
 
 Release notes live in [CHANGES.md](CHANGES.md). For custom paths and forks, see [Custom locations](docs/SETUP.md#custom-locations).
@@ -152,7 +154,7 @@ Release notes live in [CHANGES.md](CHANGES.md). For custom paths and forks, see 
 
 Bug reports, doc fixes, and T3 improvements are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The plugin carries 69 skill directories, 24 of them `principle-*` leaves (short engineering rules skills cite), and 4 agents (bundled personas, separate from your T3 CLIs and models). This port is synced against upstream `aa9d1df`.
+The plugin carries 70 skill directories, 24 of them `principle-*` leaves (short engineering rules skills cite), and 4 agents (bundled personas, separate from your T3 CLIs and models). This port is synced against upstream `aa9d1df`.
 
 `t3-pstack` is [MIT-licensed](LICENSE), with T3 additions © 2026 Christian Bager Bach Houmann. It builds on:
 

@@ -1,0 +1,46 @@
+{
+  "substitutions": [
+    {
+      "files": "^skills/poteto-mode/playbooks/bug-fix\\.md$",
+      "pattern": "4. Verify on the same surface.",
+      "replacement": "4. Run the **review** skill on the fix and its regression coverage. Verify on the same surface.",
+      "rationale": "Review the integrated fix before proving the original repro passes."
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/refactoring\\.md$",
+      "pattern": "6. Prove behavior is unchanged",
+      "replacement": "6. Run the **review** skill against the pinned contract. Prove behavior is unchanged",
+      "rationale": "Check the whole refactor for lost behavior before the equivalence proof."
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/perf-issue\\.md$",
+      "pattern": "Review the diff. Capture a post-fix trace.",
+      "replacement": "Run the **review** skill on the integrated fix. Capture a post-fix trace.",
+      "rationale": "Measure the reviewed implementation, including any fixes."
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/hillclimb\\.md$",
+      "pattern": "8. Run **Opening a PR** with the accepted commits",
+      "replacement": "8. Run the **review** skill once on the accepted changes. Remeasure if fixes affect the metric. Run **Opening a PR** with the accepted commits",
+      "rationale": "Review the result of the hillclimb once after the experiment loop."
+    },
+    {
+      "files": "^skills/poteto-mode/playbooks/visual-parity\\.md$",
+      "pattern": "4. Verify each component against its baseline",
+      "replacement": "4. Run the **review** skill on the integrated migration. Verify each component against its baseline",
+      "rationale": "Keep review with the parent so parallel component workers never start panels."
+    },
+    {
+      "files": "^skills/poteto-help/SKILL\\.md$",
+      "pattern": "| Have different models review a diff and try to break it |",
+      "replacement": "| Inspect a diff with specialists chosen for the change | [`/review`](../review/SKILL.md) |\n| Try to break a design or change and reproduce each failure |",
+      "rationale": "Distinguish adaptive code review from adversarial probes in the skill picker."
+    },
+    {
+      "files": "^skills/poteto-help/SKILL\\.md$",
+      "pattern": "`/interrogate` reviews the diff.",
+      "replacement": "`/review` inspects the diff. It reports findings when called alone and resolves them during implementation. `/interrogate` challenges an assumption with executable evidence.",
+      "rationale": "Explain when the implementation owner should use each review workflow."
+    }
+  ]
+}

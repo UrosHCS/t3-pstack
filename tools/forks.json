@@ -2,13 +2,13 @@
   "pstack": {
     "plugins/pstack/skills/poteto-mode/SKILL.md": {
       "kind": "policy",
-      "why": "Carries four rules from Michael Denyer's pstack-claude in T3 wording: load a managed platform's skill before deploying, stop an abandoned agent whose writes could overlap its replacement's with task_cancel and confirm with task_status that it stopped, which Autopilot-full's immediate replacement of a stuck agent overrides, keep a review gate closed while no independent reviewer can run, and keep the todolist in .audit/<task-slug>.todo.md when the session has no task tool. The UrosHCS fork adds the heavy-command rule and lets any fresh child count as the independent reviewer.",
+      "why": "Carries four rules from Michael Denyer's pstack-claude in T3 wording: load a managed platform's skill before deploying, stop an abandoned agent whose writes could overlap its replacement's with task_cancel and confirm with task_status that it stopped, which Autopilot-full's immediate replacement of a stuck agent overrides, keep a review gate closed while no independent reviewer can run, and keep the todolist in .audit/<task-slug>.todo.md when the session has no task tool. The UrosHCS fork adds the heavy-command rule and lets any fresh child count as the independent reviewer. It routes integrated changes through review and contested assumptions through interrogate.",
       "since": "2.0.0-rc.2",
       "upstream": "not-proposed"
     },
     "plugins/pstack/skills/poteto-mode/playbooks/feature.md": {
       "kind": "policy",
-      "why": "Points step 4 at the Subagents rule that a file-writing delegate works alone in the delegator's checkout or in its own worktree from HEAD, and carries the rule from Michael Denyer's pstack-claude that the delegator commits what the delegate builds on, names that commit in the brief, and never writes or runs a suite in a worktree a delegate still holds.",
+      "why": "Points step 4 at the Subagents rule that a file-writing delegate works alone in the delegator's checkout or in its own worktree from HEAD, and carries the rule from Michael Denyer's pstack-claude that the delegator commits what the delegate builds on, names that commit in the brief, and never writes or runs a suite in a worktree a delegate still holds. The UrosHCS fork settles contested assumptions before implementation and reviews the integrated feature before handoff.",
       "since": "2.0.0-rc.2",
       "upstream": "not-proposed"
     },

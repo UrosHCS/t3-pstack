@@ -18,9 +18,10 @@ The remaining triggers live only here:
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting any agent with `delegate_task` → the first line of its kickoff is `Read <path>/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, ${KIRO_HOME:-~/.kiro}/t3-pstack/, or ~/.local/share/t3-pstack/plugin/.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
-- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
+- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Adversarial review → **interrogate**. For a contested design or consequential uncertainty, try a focused probe first. If it cannot settle the question, **interrogate** just that assumption.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before commit → `/deslop`. Before review → **no-comments**.
+- Before commit → `/deslop`. Before implementation review → **no-comments** unless the user wants findings before edits.
+- Before handing off code, even without a PR → run the **review** skill once on the integrated diff. Unless asked to pause before fixes, resolve valid findings and verify the final result. The parent owns review across workers. For a standalone code review, run **review** read-only and stop at findings.
 - Shipping UI / IDE / CLI → the matching control skill. That is the project's verify skill when it has one (`/create-verification-skill` makes one). Otherwise use `/control-ui` for web and Electron UIs, T3's `device_*` tools for simulators, and the project's own commands for CLIs and TUIs. The evidence is the artifact, such as a `preview_snapshot` saved with `save: true`, a recording, or the real output.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
@@ -83,7 +84,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Brief any subagent you spawn directly inside a playbook step as a `poteto-agent`.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own brief and role. Respect them.
+**Brief any subagent you spawn directly inside a playbook step as a `poteto-agent`.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`review`, `interrogate`, `swarm`) set their own brief and role. Respect them.
 
 **Defaults for every `delegate_task` call.** `mode: "async"`, full tool access (a read-only child gets "inspect only, change no file" in its brief), file pointers not inlined context, and an explicit `target` per role. `/setup-pstack` writes the model sheet, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `target`. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. If the model sheet has no `# defaults: 3` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/setup-pstack`.
 

@@ -1,5 +1,11 @@
 # CHANGES
 
+## 3.2.0-uros.1 - Adaptive code review
+
+- Poteto Mode chooses independent reviewers for the integrated change, resolves supported findings and rechecks substantial fixes before handoff.
+- Use `/t3-pstack:review` for a read-only review. During implementation, ask to see findings before fixes to pause for your decision.
+- Use `interrogate` to challenge a disputed assumption with executable evidence.
+
 ## 3.1.3-uros.1 - UrosHCS fork: fewer test runs, one heavy command at a time
 
 Based on 3.1.2.

@@ -41,6 +41,23 @@ describe("prose skill references", () => {
     expect(dangling).toEqual([]);
   });
 
+  test("implementation playbooks route to review once before the optional PR handoff", () => {
+    for (const playbook of ["feature", "bug-fix", "refactoring", "perf-issue", "hillclimb", "visual-parity"]) {
+      const text = readFileSync(join(skillsDir, "poteto-mode/playbooks", playbook + ".md"), "utf8");
+      const [implementation] = text.split("**Opening a PR**");
+      const reviews = references(implementation).filter((ref) => ref.name === "review");
+      expect(reviews, playbook).toHaveLength(1);
+    }
+  });
+
+  test("every bundled review brief is reachable from the review skill", () => {
+    const dir = join(skillsDir, "review");
+    const index = readFileSync(join(dir, "SKILL.md"), "utf8");
+    const linked = [...index.matchAll(/\]\((references\/[^)]+\.md)\)/g)].map((m) => m[1]);
+    const briefs = markdownFiles(join(dir, "references")).map((file) => relative(dir, file).replaceAll("\\", "/"));
+    expect(linked.sort()).toEqual(briefs.sort());
+  });
+
   // An entry names its leaf as `- **Title.**`, which resolves to principle-<title>
   // kebab-cased with hyphens kept and other punctuation dropped, or gives the
   // name outright as `- **Title** (**principle-x**).`
